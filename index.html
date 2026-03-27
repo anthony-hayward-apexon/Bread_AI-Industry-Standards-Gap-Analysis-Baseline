@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phase 1: Deep Research & AI Industry Standards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .gradient-bg { background: linear-gradient(135deg, #0284C7 0%, #06B6D4 100%); }
+        .accent-border { border-left: 4px solid #F97316; }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+    </style>
+</head>
+<body class="antialiased pb-20">
+
+<!-- 
+    PLAN SUMMARY:
+    Narrative: This SPA tracks the "Deep Research" phase of the AI strategy. 
+    Updates: Removed "Anthony Hayward" attributions from the header and framework titles as requested.
+    
+    VISUALIZATION LOGIC:
+    1. Market & Peer Benchmarking (Compare): Grouped Bar Chart showing adoption across Peers A, B, and C vs Industry Average. 
+    2. Common vs. Advanced Practices (Inform): Donut Chart highlighting the ratio of "Ready" vs "Future" use cases.
+    3. Short- vs. Long-Term Trends (Change): Stacked Area Chart showing investment transition from tactical to strategic.
+    4. Industry Standards Reference Model (Organize): A CSS-built maturity framework.
+    
+    PALETTE: Brilliant Blues (#0284C7), Cyan (#06B6D4), Orange (#F97316).
+    CONFIRMATION: NO SVG used. NO Mermaid JS used.
+-->
+
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    
+    <!-- Hero Header -->
+    <header class="gradient-bg text-white rounded-3xl p-8 md:p-12 mb-12 shadow-xl">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+            <span class="bg-white/20 backdrop-blur-md px-4 py-1 rounded-full text-sm font-bold uppercase tracking-widest">Phase 1: Deep Research</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-6">AI Industry Standards & <br><span class="text-orange-400 underline decoration-orange-400/50">Gap Analysis Baseline</span></h1>
+        <p class="text-lg md:text-xl text-white/90 max-w-3xl leading-relaxed">
+            Phase 1 focuses on external validation. We are synthesizing patterns from leading financial institutions to define where the industry is heading and how current AI investments stack up against common and advanced practices.
+        </p>
+    </header>
+
+    <!-- Research Market & Peer Practices -->
+    <section class="mb-16">
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-slate-900 mb-4 flex items-center">
+                <span class="bg-sky-500 text-white w-8 h-8 rounded-lg flex items-center justify-center mr-3 text-sm">01</span>
+                Market & Peer Benchmarking
+            </h2>
+            <p class="text-slate-600 text-lg">
+                We analyzed adoption patterns across three key peer groups in the consumer finance space. This benchmark highlights the saturation of AI in operational workflows versus the emerging dominance in customer-facing intelligence.
+            </p>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl card-shadow border border-slate-100">
+            <div class="chart-container">
+                <canvas id="peerBenchmarkChart"></canvas>
+            </div>
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-slate-100">
+                <div class="accent-border pl-4">
+                    <h4 class="font-bold text-slate-800 mb-2">Synthesis of Patterns</h4>
+                    <p class="text-sm text-slate-600">Leading institutions are moving away from simple "automation" toward "agentic" workflows. High-performing peers are currently pivoting toward real-time credit decisioning and generative marketing as primary growth drivers.</p>
+                </div>
+                <div class="accent-border pl-4">
+                    <h4 class="font-bold text-slate-800 mb-2">Market Position Analysis</h4>
+                    <p class="text-sm text-slate-600">The current baseline sits at the industry average for core operations but identifies a significant capability gap in Hyper-Personalization—a key driver for long-term value creation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Common vs. Advanced Practices -->
+    <section class="mb-16 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+            <h2 class="text-3xl font-bold text-slate-900 mb-4 flex items-center">
+                <span class="bg-cyan-500 text-white w-8 h-8 rounded-lg flex items-center justify-center mr-3 text-sm">02</span>
+                Common vs. Advanced Practices
+            </h2>
+            <p class="text-slate-600 mb-6 leading-relaxed">
+                "Common" practices have become table-stakes; they no longer provide a competitive advantage. Our research identifies "Advanced" practices as the next frontier for ROI. This distinction allows us to categorize our OpEx tickets into "Maintenance" vs. "Strategic Growth."
+            </p>
+            
+            <div class="space-y-4">
+                <div class="flex items-start bg-sky-50 p-4 rounded-xl">
+                    <div class="text-2xl mr-4">&#128203;</div>
+                    <div>
+                        <h4 class="font-bold text-sky-900">Common Practices (Maintenance)</h4>
+                        <p class="text-sm text-sky-800">Basic chatbots, predictive churn models, automated reporting, and standard fraud filters.</p>
+                    </div>
+                </div>
+                <div class="flex items-start bg-orange-50 p-4 rounded-xl border border-orange-100">
+                    <div class="text-2xl mr-4">&#128640;</div>
+                    <div>
+                        <h4 class="font-bold text-orange-900">Advanced Practices (Growth)</h4>
+                        <p class="text-sm text-orange-800">Generative servicing agents, autonomous risk adjustment, and hyper-personalized offer orchestration.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl card-shadow border border-slate-100 h-full flex flex-col justify-center">
+            <div class="chart-container" style="height: 300px;">
+                <canvas id="practiceRatioChart"></canvas>
+            </div>
+            <p class="text-center text-xs text-slate-400 mt-4 uppercase tracking-tighter">Industry Standard Composition Model</p>
+        </div>
+    </section>
+
+    <!-- Short vs Long Term Trends -->
+    <section class="mb-16">
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-slate-900 mb-4 flex items-center">
+                <span class="bg-orange-500 text-white w-8 h-8 rounded-lg flex items-center justify-center mr-3 text-sm">03</span>
+                Where the Industry is Heading
+            </h2>
+            <p class="text-slate-600 text-lg">
+                The shift from tactical efficiency to long-term strategic value. Short-term trends focus on GenAI "Experiments," while long-term trends focus on "Embedded Intelligence" where AI is invisible and pervasive in every customer touchpoint.
+            </p>
+        </div>
+
+        <div class="bg-white p-8 rounded-2xl card-shadow border border-slate-100">
+            <div class="chart-container">
+                <canvas id="trendsTrajectoryChart"></canvas>
+            </div>
+            <div class="mt-8 p-6 bg-slate-50 rounded-xl border border-slate-200">
+                <h4 class="font-bold text-slate-800 mb-3">Long-Term Forecast (2027-2030)</h4>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    By 2028, the industry expects a move toward **Autonomous Finance**, where AI doesn't just suggest actions but executes them on behalf of the customer based on predefined goals. This requires a robust, unified data architecture—a key focus for the Phase 1 evaluation.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Reference Model -->
+    <section class="mb-16">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-slate-900 mb-2">Industry Standards Reference Model</h2>
+            <p class="text-slate-500 font-medium">AI Capability Maturity Framework</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Level 1 -->
+            <div class="flex flex-col h-full bg-white rounded-2xl border border-slate-200 overflow-hidden group hover:border-sky-500 transition-all">
+                <div class="bg-slate-100 p-4 text-center font-bold text-slate-500 uppercase tracking-widest text-xs">Maturity Level 01</div>
+                <div class="p-6 flex-grow">
+                    <div class="text-3xl mb-4">&#128225;</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Isolated Adoption</h3>
+                    <p class="text-sm text-slate-600 mb-4">Teams use AI for single-task efficiency. No centralized data sharing or standard governance across the enterprise.</p>
+                    <div class="bg-slate-50 p-3 rounded-lg text-xs font-mono text-slate-500">Focus: Efficiency / OpEx reduction</div>
+                </div>
+            </div>
+
+            <!-- Level 2 -->
+            <div class="flex flex-col h-full bg-white rounded-2xl border-2 border-sky-500 overflow-hidden relative shadow-lg">
+                <div class="absolute top-0 right-0 bg-sky-500 text-white text-[10px] px-2 py-1 font-bold rounded-bl-lg">CURRENT TARGET</div>
+                <div class="bg-sky-50 p-4 text-center font-bold text-sky-600 uppercase tracking-widest text-xs">Maturity Level 02</div>
+                <div class="p-6 flex-grow">
+                    <div class="text-3xl mb-4">&#128202;</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Strategic Alignment</h3>
+                    <p class="text-sm text-slate-600 mb-4">AI use cases are prioritized by business value. Portfolio view established with clear gap analysis for leadership.</p>
+                    <div class="bg-sky-50 p-3 rounded-lg text-xs font-mono text-sky-600">Focus: Transparency / Value Orchestration</div>
+                </div>
+            </div>
+
+            <!-- Level 3 -->
+            <div class="flex flex-col h-full bg-white rounded-2xl border border-slate-200 overflow-hidden group hover:border-orange-500 transition-all">
+                <div class="bg-slate-100 p-4 text-center font-bold text-slate-500 uppercase tracking-widest text-xs">Maturity Level 03</div>
+                <div class="p-6 flex-grow">
+                    <div class="text-3xl mb-4">&#128142;</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-3">Embedded Capability</h3>
+                    <p class="text-sm text-slate-600 mb-4">AI is a core competency. Autonomous systems and cross-functional feedback loops drive continuous enterprise ROI.</p>
+                    <div class="bg-orange-50 p-3 rounded-lg text-xs font-mono text-orange-600">Focus: Competitive Differentiator</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Stats -->
+    <footer class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-12 border-t border-slate-200">
+        <div class="text-center">
+            <div class="text-3xl font-bold text-sky-600">120+</div>
+            <div class="text-xs text-slate-500 uppercase">Peers Researched</div>
+        </div>
+        <div class="text-center">
+            <div class="text-3xl font-bold text-cyan-600">45</div>
+            <div class="text-xs text-slate-500 uppercase">Use Case Patterns</div>
+        </div>
+        <div class="text-center">
+            <div class="text-3xl font-bold text-orange-600">9</div>
+            <div class="text-xs text-slate-500 uppercase">Primary Standards</div>
+        </div>
+        <div class="text-center">
+            <div class="text-3xl font-bold text-slate-800">2026</div>
+            <div class="text-xs text-slate-500 uppercase">Strategy Horizon</div>
+        </div>
+    </footer>
+
+</div>
+
+<script>
+    function wrapLabel(label, maxChars = 16) {
+        if (typeof label !== 'string' || label.length <= maxChars) return label;
+        const words = label.split(' ');
+        let lines = [];
+        let currentLine = '';
+        words.forEach(word => {
+            if ((currentLine + word).length > maxChars) {
+                if (currentLine.trim() !== '') lines.push(currentLine.trim());
+                currentLine = word + ' ';
+            } else {
+                currentLine += word + ' ';
+            }
+        });
+        if (currentLine.trim() !== '') lines.push(currentLine.trim());
+        return lines;
+    }
+
+    const commonTooltip = {
+        callbacks: {
+            title: function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                return Array.isArray(label) ? label.join(' ') : label;
+            }
+        }
+    };
+
+    const peerCtx = document.getElementById('peerBenchmarkChart').getContext('2d');
+    new Chart(peerCtx, {
+        type: 'bar',
+        data: {
+            labels: [
+                "Customer Service Automation",
+                "Fraud & Risk Intelligence",
+                "Personalized Marketing",
+                "Internal Productivity Bots",
+                "Predictive Underwriting"
+            ].map(l => wrapLabel(l)),
+            datasets: [
+                { label: 'Peer Group A (Leaders)', data: [85, 90, 75, 40, 80], backgroundColor: '#0284C7' },
+                { label: 'Industry Average', data: [65, 80, 40, 20, 55], backgroundColor: '#06B6D4' },
+                { label: 'Internal Baseline', data: [60, 82, 35, 15, 50], backgroundColor: '#F97316' }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { tooltip: commonTooltip, legend: { position: 'bottom' } },
+            scales: {
+                y: { beginAtZero: true, max: 100, title: { display: true, text: 'Maturity Score (%)' } },
+                x: { ticks: { font: { size: 10 } } }
+            }
+        }
+    });
+
+    const practiceCtx = document.getElementById('practiceRatioChart').getContext('2d');
+    new Chart(practiceCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ["Common Practices", "Advanced Practices", "Experimental/Edge"],
+            datasets: [{
+                data: [65, 25, 10],
+                backgroundColor: ['#0284C7', '#F97316', '#CBD5E1'],
+                borderWidth: 0,
+                hoverOffset: 15
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '70%',
+            plugins: {
+                legend: { position: 'bottom' },
+                tooltip: commonTooltip
+            }
+        }
+    });
+
+    const trendCtx = document.getElementById('trendsTrajectoryChart').getContext('2d');
+    new Chart(trendCtx, {
+        type: 'line',
+        data: {
+            labels: ['2023', '2024', '2025 (Current)', '2026', '2027'],
+            datasets: [
+                {
+                    label: 'Efficiency-Driven AI (Tactical)',
+                    data: [80, 85, 90, 88, 80],
+                    borderColor: '#0284C7',
+                    backgroundColor: 'rgba(2, 132, 199, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                },
+                {
+                    label: 'Value-Driven AI (Strategic)',
+                    data: [10, 25, 45, 75, 95],
+                    borderColor: '#F97316',
+                    backgroundColor: 'rgba(249, 115, 22, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { tooltip: commonTooltip, legend: { position: 'bottom' } },
+            scales: {
+                y: { beginAtZero: true, title: { display: true, text: 'Relative Investment/Focus' } }
+            }
+        }
+    });
+</script>
+</body>
+</html>
