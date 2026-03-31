@@ -29,8 +29,12 @@
         }
         .card { @apply bg-white rounded-[2.5rem] shadow-lg border border-slate-100 overflow-hidden transition-all duration-300; }
         .sidebar-accent { border-left: 6px solid var(--bread-gold); }
-        .rec-tag { @apply px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider mb-4 inline-block; }
         
+        /* Phase & Strategy Badges */
+        .phase-badge { @apply px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-slate-100 text-slate-500 border border-slate-200; }
+        .active-phase { @apply bg-sky-100 text-sky-700 border-sky-200; }
+        
+        /* Interactive Dropdown */
         .details-wrapper {
             max-height: 0;
             overflow: hidden;
@@ -43,23 +47,32 @@
             @apply mt-6 pt-6 border-t border-slate-100;
         }
 
+        /* Maturity Model Card Styling */
         .step-card {
             @apply bg-white rounded-[2.5rem] border border-slate-200 p-12 md:p-16 shadow-sm transition-all duration-300 relative;
             width: 100%;
             max-width: 1000px;
         }
-        .step-number {
-            @apply w-16 h-16 rounded-2xl flex items-center justify-center font-black text-2xl shadow-lg mb-6 md:mb-0;
+        .primary-focus-ring {
+            @apply ring-4 ring-[#FFB81C] ring-offset-4 ring-offset-white rounded-3xl;
         }
+        
+        .rec-tag { @apply px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider mb-4 inline-block; }
     </style>
 </head>
 <body class="antialiased pb-24 text-[15px]">
 
 <!-- 
     PLAN SUMMARY:
-    Narrative: Deep research synthesis explaining Phase 1 objectives, the data baseline, and the decision-making framework.
-    Palette: Bread Financial Corporate Theme (Navy, Blue, Sky, Purple, Gold).
-    Confirmation: NO SVG used. NO Mermaid JS used. All visuals Canvas/HTML/CSS.
+    Narrative: Synthesizing Phase 1 research into a strategic decision-making tool.
+    Fix: Wrapped chart initialization in window.onload to prevent 'getContext' null errors.
+    Visual Hierarchy: 
+      1. Highlights the "Phases" 1-4 to show workflow continuity.
+      2. Re-frames Maturity "Levels" as descriptive "Milestones".
+      3. Visually isolates the "Primary Objective" (High-Impact/Achievable) in the Matrix.
+    
+    PALETTE: Bread Financial Navy, Blue, Sky, Gold.
+    CONFIRMATION: NO SVG used. NO Mermaid JS used. All visuals Canvas/HTML/CSS.
 -->
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -69,40 +82,40 @@
         <div class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -mr-32 -mt-32"></div>
         <div class="relative z-10">
             <div class="flex items-center justify-center md:justify-start gap-4 mb-8">
-                <span class="bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border border-white/20">Phase 1: Deep Research & Roadmap Synthesis</span>
+                <span class="bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest border border-white/20">Phase 1 Input: Standards & Benchmarks</span>
             </div>
-            <h1 class="text-4xl md:text-7xl font-extrabold mb-8 tracking-tight leading-tight italic">AI Standards & <br><span class="text-[#FFB81C]">Strategic Value Analysis</span></h1>
+            <h1 class="text-4xl md:text-7xl font-extrabold mb-8 tracking-tight leading-tight italic">Strategic AI <br><span class="text-[#FFB81C]">Value Synthesis</span></h1>
             <p class="text-xl md:text-2xl text-white/90 max-w-4xl leading-relaxed font-light mx-auto md:mx-0">
-                Synthesizing industry trends and internal baseline audits to move from isolated AI initiatives to a cohesive enterprise value strategy.
+                Establishing a cohesive AI capability at Bread Financial by identifying the gaps between our current baseline and global industry standards.
             </p>
         </div>
     </header>
 
-    <!-- 01: Peer Benchmarking & Baseline Methodology -->
+    <!-- 01: Benchmarking & Methodology -->
     <section class="mb-24">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div class="lg:col-span-4 space-y-8">
                 <div>
-                    <h2 class="text-3xl font-bold mb-4 text-[#002855]">Benchmarking Our Baseline</h2>
-                    <p class="text-slate-500 text-lg italic leading-relaxed">"Where does the Bread Baseline come from?"</p>
+                    <span class="phase-badge active-phase mb-4 inline-block">Phase 1: Research</span>
+                    <h2 class="text-3xl font-bold mb-4 text-[#002855]">Mapping the Internal Baseline</h2>
+                    <p class="text-slate-500 text-lg italic leading-relaxed">"Where does our data come from?"</p>
                 </div>
                 <p class="text-slate-700 leading-relaxed">
-                    The **Internal Baseline** reflects Bread Financial's current AI maturity. This data is normalized from three high-integrity internal sources:
+                    The baseline used for this comparison is a synthesized view of Bread Financial's current landscape, normalized from three primary sources identified for <strong>Phase 2 (Inventory)</strong>:
                 </p>
                 <div class="sidebar-accent pl-8 py-6 bg-slate-50 rounded-r-3xl border border-slate-200">
-                    <h4 class="font-bold text-[#002855] text-lg mb-4 underline decoration-sky-300">Baseline Methodology</h4>
                     <ul class="space-y-4">
                         <li class="flex gap-3">
-                            <span class="text-[#0072CE] font-bold">1.</span> 
-                            <span class="text-sm text-slate-600"><strong>OpEx Tickets:</strong> Inventory of current operational spend on maintenance AI and legacy automation.</span>
+                            <span class="text-[#0072CE] font-bold">A.</span> 
+                            <span class="text-sm text-slate-600"><strong>OpEx Tickets:</strong> Inventory of maintenance spend and tactical automation projects.</span>
                         </li>
                         <li class="flex gap-3">
-                            <span class="text-[#0072CE] font-bold">2.</span> 
-                            <span class="text-sm text-slate-600"><strong>AI Program Strategy:</strong> Active roadmap items currently in development or near-term planning.</span>
+                            <span class="text-[#0072CE] font-bold">B.</span> 
+                            <span class="text-sm text-slate-600"><strong>AI Program Strategy:</strong> Roadmap items currently in discovery or near-term planning.</span>
                         </li>
                         <li class="flex gap-3">
-                            <span class="text-[#0072CE] font-bold">3.</span> 
-                            <span class="text-sm text-slate-600"><strong>Apexon History:</strong> Technical delivery patterns and reusable logic from partner engagements.</span>
+                            <span class="text-[#0072CE] font-bold">C.</span> 
+                            <span class="text-sm text-slate-600"><strong>Apexon History:</strong> Technical patterns and architectural lessons from partner delivery.</span>
                         </li>
                     </ul>
                 </div>
@@ -120,48 +133,45 @@
         </div>
     </section>
 
-    <!-- 02: Composition Strategy -->
-    <section class="mb-24">
-        <div class="bg-[#002855] rounded-[3.5rem] p-12 md:p-20 text-white shadow-2xl relative overflow-hidden">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-                <div class="lg:col-span-5 order-2 lg:order-1 space-y-10">
-                    <h2 class="text-4xl font-bold text-[#FFB81C] leading-tight italic">Portfolio Composition</h2>
-                    <p class="text-white/80 text-lg leading-relaxed">
-                        By normalizing our baseline data, we identified a heavy skew toward **"Common"** maintenance use cases. Strategic leaders shift this mix toward **"Advanced"** practices to unlock 3x more business value.
-                    </p>
-                    
-                    <div class="space-y-6">
-                        <div class="flex items-start gap-6 p-8 rounded-3xl bg-white/5 border border-white/10">
-                            <div class="text-3xl text-[#88D0EE]">&#9673;</div>
-                            <div>
-                                <h4 class="font-bold text-white text-xl">Maintenance AI (65%)</h4>
-                                <p class="text-sm text-white/60 leading-relaxed mt-2">Routine automation and chatbots. Necessary but low strategic leverage.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-6 p-8 rounded-3xl bg-white/5 border-2 border-[#FFB81C]/40">
-                            <div class="text-3xl text-[#FFB81C]">&#9673;</div>
-                            <div>
-                                <h4 class="font-bold text-[#FFB81C] text-xl">Strategic AI (25%)</h4>
-                                <p class="text-sm text-white/60 leading-relaxed mt-2">Differentiated growth drivers like autonomous underwriting and generative CX agents.</p>
-                            </div>
-                        </div>
-                    </div>
+    <!-- 02: Value vs. Feasibility Analysis (Primary Focus) -->
+    <section class="mb-32">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 order-2 lg:order-1 card p-10 md:p-16 bg-slate-50/50 shadow-inner relative">
+                <!-- Highlight Ring for Primary Focus -->
+                <div class="absolute top-10 right-10 w-1/2 h-1/2 border-4 border-dashed border-[#FFB81C]/40 rounded-[2rem] pointer-events-none hidden md:block"></div>
+                <div class="chart-container">
+                    <canvas id="prioritizationChart"></canvas>
                 </div>
-                <div class="lg:col-span-7 order-1 lg:order-2">
-                    <div class="chart-container" style="height: 400px;">
-                        <canvas id="practiceCompositionChart"></canvas>
+            </div>
+            <div class="lg:col-span-5 order-1 lg:order-2 space-y-8">
+                <div>
+                    <span class="phase-badge mb-4 inline-block">Strategic Lens</span>
+                    <h2 class="text-4xl font-bold text-[#002855]">Primary Objective: <br><span class="text-[#0072CE]">High-Impact, Achievable Wins</span></h2>
+                </div>
+                <p class="text-slate-600 text-lg leading-relaxed">
+                    To ensure immediate ROI and long-term buy-in, we prioritize initiatives located in the <strong>top-right quadrant</strong> of our analysis.
+                </p>
+                <div class="space-y-6">
+                    <div class="p-6 bg-white rounded-3xl border-2 border-[#FFB81C] shadow-md relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-2 bg-[#FFB81C] text-[#002855] font-black text-[9px] uppercase rounded-bl-xl tracking-tighter">Primary Focus Zone</div>
+                        <h4 class="font-bold text-[#002855] mb-2">Maximum Strategic Value</h4>
+                        <p class="text-sm text-slate-500 leading-relaxed">Use cases with high scores in <strong>Business Value</strong> (Revenue/CX/OpEx) and <strong>Technical Feasibility</strong> (Data Readiness/Apexon Experience).</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-3xl border border-slate-200">
+                        <h4 class="font-bold text-slate-400 mb-2">Tactical Execution</h4>
+                        <p class="text-xs text-slate-400 leading-relaxed italic">Initiatives outside this quadrant are categorized as long-term R&D or required maintenance, but are not the primary focus for our 2026 growth roadmap.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 03: Full AI Use Case Portfolio Deep Dive -->
+    <!-- 03: Recommended AI Use Case Deep Dive -->
     <section id="use-cases" class="mb-32">
         <div class="text-center mb-16 px-4">
-            <h2 class="text-4xl font-bold text-[#002855] mb-4">Recommended AI Use Case Portfolio</h2>
+            <h2 class="text-4xl font-bold text-[#002855] mb-4">AI Recommendation Portfolio</h2>
             <p class="text-slate-500 text-xl font-medium max-w-4xl mx-auto">
-                Synthesized from research patterns, these initiatives address the specific gaps identified in the Phase 2 inventory audit.
+                These specific use cases have been selected based on the Phase 1 Gap Analysis to deliver production-ready wins.
             </p>
         </div>
 
@@ -170,37 +180,37 @@
             <div class="space-y-8">
                 <div class="flex items-center gap-4 opacity-40">
                     <span class="w-12 h-0.5 bg-slate-300"></span>
-                    <h3 class="font-black text-[10px] uppercase tracking-widest text-slate-500">Horizon 1: 0-6mo</h3>
+                    <h3 class="font-black text-[10px] uppercase tracking-widest text-slate-500">Horizon 1: Now (0-6mo)</h3>
                 </div>
                 
+                <!-- Use Case 1 -->
                 <div class="card p-10 hover:border-[#88D0EE]">
-                    <span class="rec-tag bg-sky-100 text-sky-800">Improve</span>
-                    <h4 class="font-bold text-slate-800 text-xl mb-4">Fraud Triage Intelligence</h4>
+                    <span class="rec-tag bg-sky-100 text-sky-800">Improve (Common)</span>
+                    <h4 class="font-bold text-slate-800 text-xl mb-4">Fraud Triage IQ</h4>
                     <p class="text-sm text-slate-500 mb-6 leading-relaxed">Augmenting current OpEx filters with predictive behavioral patterns.</p>
                     <button class="bg-slate-50 hover:bg-slate-100 px-4 py-2 rounded-xl text-[#0072CE] text-[10px] font-black uppercase tracking-widest transition-all" onclick="toggleDetails('fraud-details')">
-                        + Technical Details
+                        + Analysis Deep-Dive
                     </button>
                     <div id="fraud-details" class="details-wrapper">
                         <ul class="text-xs text-slate-600 space-y-4">
-                            <li><strong>Baseline Gap:</strong> High false-positive rates causing manual review friction.</li>
-                            <li><strong>Analysis:</strong> Peers are shifting to graph-based relationship detection.</li>
-                            <li><strong>Target:</strong> 15% reduction in manual OpEx for Prime triage.</li>
+                            <li><strong>Baseline Gap:</strong> High false-positives causing manual processing friction in OpEx tickets.</li>
+                            <li><strong>Solution:</strong> Graph analysis of application data to spot synthetic ring intent early.</li>
                         </ul>
                     </div>
                 </div>
 
+                <!-- Use Case 2 -->
                 <div class="card p-10 hover:border-[#88D0EE]">
-                    <span class="rec-tag bg-emerald-100 text-emerald-800">Invest Next</span>
+                    <span class="rec-tag bg-emerald-100 text-emerald-800">Invest Next (Advanced)</span>
                     <h4 class="font-bold text-slate-800 text-xl mb-4">Internal Knowledge Copilot</h4>
-                    <p class="text-sm text-slate-500 mb-6 leading-relaxed">Generative search layer for customer service and operations.</p>
+                    <p class="text-sm text-slate-500 mb-6 leading-relaxed">Generative search across internal SOPs and compliance docs.</p>
                     <button class="bg-slate-50 hover:bg-slate-100 px-4 py-2 rounded-xl text-[#0072CE] text-[10px] font-black uppercase tracking-widest transition-all" onclick="toggleDetails('copilot-details')">
-                        + Technical Details
+                        + Analysis Deep-Dive
                     </button>
                     <div id="copilot-details" class="details-wrapper">
                         <ul class="text-xs text-slate-600 space-y-4">
-                            <li><strong>Baseline Gap:</strong> Fragmented SOPs across internal Wikis and SharePoint.</li>
-                            <li><strong>Analysis:</strong> High value in reducing Average Handle Time (AHT).</li>
-                            <li><strong>Target:</strong> 25s reduction in AHT for complex servicing inquiries.</li>
+                            <li><strong>Baseline Gap:</strong> Fragmented servicing data requiring long agent training cycles.</li>
+                            <li><strong>Target:</strong> 25s reduction in Average Handle Time (AHT) for complex billing inquiries.</li>
                         </ul>
                     </div>
                 </div>
@@ -210,35 +220,36 @@
             <div class="space-y-8">
                 <div class="flex items-center gap-4 opacity-40">
                     <span class="w-12 h-0.5 bg-slate-300"></span>
-                    <h3 class="font-black text-[10px] uppercase tracking-widest text-slate-500">Horizon 2: 6-12mo</h3>
+                    <h3 class="font-black text-[10px] uppercase tracking-widest text-slate-500">Horizon 2: Next (6-12mo)</h3>
                 </div>
                 
+                <!-- Use Case 3 -->
                 <div class="card p-10 border-2 border-[#0072CE]/10 hover:border-[#0072CE]">
-                    <span class="rec-tag bg-emerald-100 text-emerald-800">Invest Next</span>
+                    <span class="rec-tag bg-emerald-100 text-emerald-800">Invest Next (Advanced)</span>
                     <h4 class="font-bold text-slate-800 text-xl mb-4">GenAI Servicing Agent</h4>
                     <p class="text-sm text-slate-500 mb-6 leading-relaxed">Transitioning from menu-IVR to natural language resolution.</p>
                     <button class="bg-slate-50 hover:bg-slate-100 px-4 py-2 rounded-xl text-[#0072CE] text-[10px] font-black uppercase tracking-widest transition-all" onclick="toggleDetails('agent-details')">
-                        + Technical Details
+                        + Analysis Deep-Dive
                     </button>
                     <div id="agent-details" class="details-wrapper">
                         <ul class="text-xs text-slate-600 space-y-4">
-                            <li><strong>Standard:</strong> Leading card issuers are enabling 24/7 autonomous resolution.</li>
-                            <li><strong>Proposed Fix:</strong> LLM agents for Tier-1 billing and limit disputes.</li>
+                            <li><strong>Standard:</strong> Leading card issuers are enabling 24/7 autonomous servicing bots.</li>
+                            <li><strong>Value:</strong> Deflecting 40% of tier-1 inquiries directly to autonomous resolution.</li>
                         </ul>
                     </div>
                 </div>
 
+                <!-- Use Case 4 -->
                 <div class="card p-10 hover:border-[#0072CE]">
-                    <span class="rec-tag bg-sky-100 text-sky-800">Improve</span>
+                    <span class="rec-tag bg-sky-100 text-sky-800">Improve (Common)</span>
                     <h4 class="font-bold text-slate-800 text-xl mb-4">Credit Orchestration</h4>
-                    <p class="text-sm text-slate-500 mb-6 leading-relaxed">Dynamic limit adjustments based on live spending triggers.</p>
+                    <p class="text-sm text-slate-500 mb-6 leading-relaxed">Dynamic limit adjustments based on live triggers.</p>
                     <button class="bg-slate-50 hover:bg-slate-100 px-4 py-2 rounded-xl text-[#0072CE] text-[10px] font-black uppercase tracking-widest transition-all" onclick="toggleDetails('cred-details')">
-                        + Technical Details
+                        + Analysis Deep-Dive
                     </button>
                     <div id="cred-details" class="details-wrapper">
                         <ul class="text-xs text-slate-600 space-y-4">
-                            <li><strong>Gap:</strong> Current credit logic is reactive; research suggests proactive intent detection.</li>
-                            <li><strong>Value:</strong> Capturing purchase volume before declines occur.</li>
+                            <li><strong>Gap:</strong> Current credit logic is reactive; research indicates proactive intent detection is standard.</li>
                         </ul>
                     </div>
                 </div>
@@ -248,33 +259,35 @@
             <div class="space-y-8">
                 <div class="flex items-center gap-4 opacity-40">
                     <span class="w-12 h-0.5 bg-slate-300"></span>
-                    <h3 class="font-black text-[10px] uppercase tracking-widest text-slate-500">Horizon 3: 12mo+</h3>
+                    <h3 class="font-black text-[10px] uppercase tracking-widest text-slate-500">Horizon 3: Future (12mo+)</h3>
                 </div>
                 
+                <!-- Use Case 5 -->
                 <div class="card p-10 hover:border-[#6D2077]">
-                    <span class="rec-tag bg-emerald-100 text-emerald-800">Invest Next</span>
-                    <h4 class="font-bold text-slate-800 text-xl mb-4">Portfolio AI Optimizer</h4>
+                    <span class="rec-tag bg-emerald-100 text-emerald-800">Invest Next (Advanced)</span>
+                    <h4 class="font-bold text-slate-800 text-xl mb-4">Portfolio Optimizer</h4>
                     <p class="text-sm text-slate-500 mb-6 leading-relaxed">Autonomous risk/reward rebalancing across retail portfolios.</p>
                     <button class="bg-slate-50 hover:bg-slate-100 px-4 py-2 rounded-xl text-[#0072CE] text-[10px] font-black uppercase tracking-widest transition-all" onclick="toggleDetails('opt-details')">
-                        + Technical Details
+                        + Analysis Deep-Dive
                     </button>
                     <div id="opt-details" class="details-wrapper">
                         <ul class="text-xs text-slate-600 space-y-4">
-                            <li><strong>Vision:</strong> Reinforcement learning to manage yield dynamically at the portfolio level.</li>
+                            <li><strong>Vision:</strong> Reinforcement learning managed at the portfolio level for dynamic yield.</li>
                         </ul>
                     </div>
                 </div>
 
+                <!-- Use Case 6 -->
                 <div class="card p-10 hover:border-[#6D2077]">
-                    <span class="rec-tag bg-emerald-100 text-emerald-800">Invest Next</span>
-                    <h4 class="font-bold text-slate-800 text-xl mb-4">Life-Event Finance Hub</h4>
-                    <p class="text-sm text-slate-500 mb-6 leading-relaxed">Predicting life transitions to offer proactively tailored credit.</p>
+                    <span class="rec-tag bg-emerald-100 text-emerald-800">Invest Next (Advanced)</span>
+                    <h4 class="font-bold text-slate-800 text-xl mb-4">Life-Event Finance</h4>
+                    <p class="text-sm text-slate-500 mb-6 leading-relaxed">Predicting life transitions to offer tailored credit.</p>
                     <button class="bg-slate-50 hover:bg-slate-100 px-4 py-2 rounded-xl text-[#0072CE] text-[10px] font-black uppercase tracking-widest transition-all" onclick="toggleDetails('life-details')">
-                        + Technical Details
+                        + Analysis Deep-Dive
                     </button>
                     <div id="life-details" class="details-wrapper">
                         <ul class="text-xs text-slate-600 space-y-4">
-                            <li><strong>Analysis:</strong> Moving from segment marketing to "moment-of-need" proactive intent.</li>
+                            <li><strong>Standard:</strong> Shifting from segment marketing to proactive point-of-need credit.</li>
                         </ul>
                     </div>
                 </div>
@@ -282,89 +295,66 @@
         </div>
     </section>
 
-    <!-- 04: Prioritization Matrix with Context -->
-    <section class="mb-32">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-8 order-2 lg:order-1 card p-10 md:p-14 bg-slate-50/50 shadow-inner">
-                <div class="chart-container">
-                    <canvas id="prioritizationChart"></canvas>
-                </div>
-            </div>
-            <div class="lg:col-span-4 order-1 lg:order-2 space-y-6">
-                <h2 class="text-3xl font-bold text-[#002855]">Understanding the Matrix</h2>
-                <p class="text-slate-600 leading-relaxed">
-                    This **Value vs. Feasibility** matrix is the engine behind our prioritized roadmap. We evaluate every researched use case through two lenses:
-                </p>
-                <div class="space-y-4">
-                    <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm">
-                        <h4 class="font-bold text-[#0072CE] mb-1">X-Axis: Business Value</h4>
-                        <p class="text-xs text-slate-500 leading-relaxed">Measures direct impact on Revenue, Customer Experience (CX), and OpEx reduction benchmarks.</p>
-                    </div>
-                    <div class="p-5 bg-white rounded-2xl border border-slate-200 shadow-sm">
-                        <h4 class="font-bold text-[#0072CE] mb-1">Y-Axis: Technical Feasibility</h4>
-                        <p class="text-xs text-slate-500 leading-relaxed">Measures ease of implementation based on data readiness, API maturity, and Apexon delivery history.</p>
-                    </div>
-                </div>
-                <p class="text-sm text-[#002855] font-bold italic">"We prioritize the top-right quadrant: High-Impact, Achievable wins."</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- 05: Reference Model Section (SPACIOUS) -->
+    <!-- 04: Industry Standards Reference Model (Refined Milestones) -->
     <section id="maturity" class="mb-32">
         <div class="text-center mb-20">
-            <h2 class="text-4xl font-bold text-[#002855] mb-4 tracking-tight">Industry Standards Reference Model</h2>
-            <p class="text-slate-500 text-lg max-w-2xl mx-auto uppercase tracking-widest font-bold text-xs">Path to Enterprise AI Maturity</p>
+            <h2 class="text-4xl font-bold text-[#002855] mb-4 tracking-tight">AI Capability Roadmap</h2>
+            <p class="text-slate-500 font-bold uppercase tracking-[0.25em] text-xs">Strategy Progression Milestones</p>
         </div>
 
         <div class="space-y-12 flex flex-col items-center">
-            <!-- Step 1 -->
+            
+            <!-- Milestone 1 -->
             <div class="step-card group hover:border-slate-300">
                 <div class="flex flex-col md:flex-row gap-12 items-start md:items-center">
-                    <div class="step-number bg-slate-100 text-slate-400">01</div>
+                    <div class="w-20 h-20 bg-slate-100 rounded-2xl flex items-center justify-center font-black text-2xl text-slate-400">01</div>
                     <div class="flex-grow">
-                        <div class="flex justify-between items-center mb-6">
-                            <h3 class="text-3xl font-bold text-slate-800 tracking-tight">Level 1: Siloed Adoption</h3>
-                            <span class="bg-slate-100 text-slate-400 border border-slate-200 px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-widest">Baseline State</span>
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-3xl font-bold text-slate-800 tracking-tight">Fragmented Adoption</h3>
+                            <span class="phase-badge">Historical State</span>
                         </div>
                         <p class="text-slate-500 text-xl leading-relaxed font-light italic">
-                            Independent AI initiatives evolved across product and operational teams with no consolidated view of how efforts leverage each other.
+                            Independent AI initiatives evolved across silos. Lacks a consolidated view of how independent OpEx efforts leverage each other.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- Step 2 (ACTIVE) -->
+            <!-- Milestone 2 (ACTIVE) -->
             <div class="step-card border-[#88D0EE] shadow-2xl shadow-[#88D0EE]/20 ring-[12px] ring-[#88D0EE]/10 scale-[1.05]">
                 <div class="flex flex-col md:flex-row gap-12 items-start md:items-center">
-                    <div class="step-number bg-[#88D0EE] text-[#002855] shadow-lg shadow-[#88D0EE]/30">02</div>
+                    <div class="w-20 h-20 bg-[#88D0EE] text-[#002855] rounded-2xl flex items-center justify-center font-black text-2xl shadow-lg shadow-[#88D0EE]/30">02</div>
                     <div class="flex-grow">
                         <div class="flex justify-between items-center mb-4">
-                            <h3 class="text-3xl font-bold text-[#002855] tracking-tight">Level 2: Strategic Transparency</h3>
-                            <span class="bg-[#0072CE] text-white px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-widest animate-pulse">Phase 1 Target</span>
+                            <h3 class="text-3xl font-bold text-[#002855] tracking-tight">Strategic Transparency</h3>
+                            <span class="phase-badge active-phase animate-pulse">Phase 1 & 2 Focus</span>
                         </div>
                         <p class="text-[#002855]/70 text-xl leading-relaxed font-semibold">
-                            Centralizing all use cases from OpEx, Strategy, and Apexon into a single view. Establishing a transparent comparison of our current state vs. market leaders.
+                            Normalizing inventory from all sources into a shared view. This research phase establishes the industry-aligned roadmap needed for <strong>Phase 3 Audit</strong>.
                         </p>
                     </div>
                 </div>
                 <div class="mt-12 pt-10 border-t border-[#88D0EE]/30 italic text-[10px] font-black text-[#0072CE] uppercase tracking-widest">
-                    Active Phase: March 31st Strategy Review Presentation
+                    Target: March 31st Portfolio Synthesis Review
                 </div>
             </div>
 
-            <!-- Step 3 -->
+            <!-- Milestone 3 -->
             <div class="step-card group hover:border-[#0072CE]">
                 <div class="flex flex-col md:flex-row gap-12 items-start md:items-center">
-                    <div class="step-number bg-[#0072CE] text-white">03</div>
+                    <div class="w-20 h-20 bg-[#0072CE] text-white rounded-2xl flex items-center justify-center font-black text-2xl group-hover:shadow-sky-300 transition-all">03</div>
                     <div class="flex-grow">
-                        <h3 class="text-3xl font-bold text-[#002855] tracking-tight">Level 3: Scalable Execution</h3>
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-3xl font-bold text-[#002855] tracking-tight">Enterprise Optimization</h3>
+                            <span class="phase-badge">Future State Milestone</span>
+                        </div>
                         <p class="text-slate-500 text-xl leading-relaxed font-light">
-                            Moving toward reusable AI patterns across the enterprise platform. Roadmap investments are prioritized by outcomes and architectural feasibility.
+                            Moving toward reusable AI patterns across the platform. Investments are prioritized by business outcomes and feasibility with technical partners (Apexon).
                         </p>
                     </div>
                 </div>
             </div>
+
         </div>
     </section>
 
@@ -378,11 +368,11 @@
                 <div class="w-12 h-2.5 bg-[#6D2077]"></div>
                 <div class="w-12 h-2.5 bg-[#FFB81C]"></div>
             </div>
-            Phase 1 Deep Research: Synthesizing Market Trends & Normalizing the Internal Baseline.
+            Phase 1 Deep Research: Synthesizing Market Standards & Internal Baseline Audit.
         </div>
         <div class="text-right space-y-3">
             <p class="text-[#002855] font-black text-5xl tracking-tighter italic">Bread Financial</p>
-            <p class="text-slate-300 text-xs font-bold uppercase tracking-[0.4em] pt-8 border-t border-slate-100">AI Strategy Review • March 2026</p>
+            <p class="text-slate-300 text-xs font-bold uppercase tracking-[0.5em] pt-8 border-t border-slate-100">AI Strategy Proposal • 03/27/2026</p>
         </div>
     </footer>
 
@@ -407,112 +397,111 @@
     }
 
     const tooltipConfig = {
-        callbacks: {
-            title: function(tooltipItems) {
-                const item = tooltipItems[0];
-                let label = item.chart.data.labels[item.dataIndex];
-                if (Array.isArray(label)) return label.join(' ');
-                if (!label && item.dataset.data[item.dataIndex].label) return item.dataset.data[item.dataIndex].label;
-                return label;
+        plugins: {
+            tooltip: {
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels ? item.chart.data.labels[item.dataIndex] : null;
+                        if (Array.isArray(label)) return label.join(' ');
+                        if (!label && item.dataset.data[item.dataIndex].label) return item.dataset.data[item.dataIndex].label;
+                        return label;
+                    }
+                }
             }
         }
     };
 
-    // --- CHART INITIALIZATION ---
-    const peerCtx = document.getElementById('peerBenchmarkChart').getContext('2d');
-    new Chart(peerCtx, {
-        type: 'bar',
-        data: {
-            labels: [
-                "Servicing Intelligence",
-                "Advanced Risk Scoring",
-                "Personalized Marketing",
-                "Engineering Productivity",
-                "Autonomous Underwriting"
-            ].map(l => wrapLabel(l)),
-            datasets: [
-                { label: 'Peer Leaders', data: [94, 98, 85, 75, 82], backgroundColor: '#002855', borderRadius: 8 },
-                { label: 'Industry Avg', data: [70, 88, 52, 48, 65], backgroundColor: '#0072CE', borderRadius: 8 },
-                { label: 'Bread Baseline', data: [65, 85, 30, 25, 58], backgroundColor: '#FFB81C', borderRadius: 8 }
-            ]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { tooltip: tooltipConfig, legend: { display: false } },
-            scales: {
-                y: { beginAtZero: true, max: 100, title: { display: true, text: 'Maturity Score', font: { weight: 'bold' } } },
-                x: { ticks: { font: { size: 10, weight: '700' } } }
-            }
-        }
-    });
-
-    const practiceCtx = document.getElementById('practiceCompositionChart').getContext('2d');
-    new Chart(practiceCtx, {
-        type: 'doughnut',
-        data: {
-            labels: ["Maintenance (OpEx)", "Growth (Advanced)", "Experimental"],
-            datasets: [{
-                data: [65, 25, 10],
-                backgroundColor: ['#88D0EE', '#FFB81C', '#6D2077'],
-                borderWidth: 0,
-                hoverOffset: 30
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '80%',
-            plugins: {
-                legend: { position: 'bottom', labels: { font: { weight: '700' }, padding: 30 } },
-                tooltip: tooltipConfig
-            }
-        }
-    });
-
-    const prioCtx = document.getElementById('prioritizationChart').getContext('2d');
-    new Chart(prioCtx, {
-        type: 'bubble',
-        data: {
-            datasets: [
-                {
-                    label: 'Short Term',
-                    backgroundColor: 'rgba(0, 114, 206, 0.6)',
-                    borderColor: '#0072CE',
-                    data: [
-                        { x: 85, y: 90, r: 15, label: 'Risk Intelligence' },
-                        { x: 70, y: 85, r: 12, label: 'Fraud Triage' }
+    window.onload = function() {
+        // --- CHART INITIALIZATION ---
+        
+        // Peer Benchmark
+        const peerChartEl = document.getElementById('peerBenchmarkChart');
+        if (peerChartEl) {
+            const peerCtx = peerChartEl.getContext('2d');
+            new Chart(peerCtx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        "Servicing Intelligence",
+                        "Advanced Risk Scoring",
+                        "Personalized Marketing",
+                        "Engineering Productivity",
+                        "Autonomous Underwriting"
+                    ].map(l => wrapLabel(l)),
+                    datasets: [
+                        { label: 'Peer Leaders', data: [94, 98, 85, 75, 82], backgroundColor: '#002855', borderRadius: 8 },
+                        { label: 'Industry Avg', data: [70, 88, 52, 48, 65], backgroundColor: '#0072CE', borderRadius: 8 },
+                        { label: 'Bread Baseline', data: [65, 85, 30, 25, 58], backgroundColor: '#FFB81C', borderRadius: 8 }
                     ]
                 },
-                {
-                    label: 'Medium Term',
-                    backgroundColor: 'rgba(255, 184, 28, 0.6)',
-                    borderColor: '#FFB81C',
-                    data: [
-                        { x: 95, y: 60, r: 25, label: 'GenAI Service' },
-                        { x: 80, y: 70, r: 20, label: 'Credit Orch' }
-                    ]
-                },
-                {
-                    label: 'Long Term',
-                    backgroundColor: 'rgba(109, 32, 119, 0.6)',
-                    borderColor: '#6D2077',
-                    data: [
-                        { x: 98, y: 40, r: 30, label: 'Portfolio Opt' }
-                    ]
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { 
+                        tooltip: tooltipConfig.plugins.tooltip,
+                        legend: { display: false } 
+                    },
+                    scales: {
+                        y: { beginAtZero: true, max: 100, title: { display: true, text: 'Maturity Score', font: { weight: 'bold' } } },
+                        x: { ticks: { font: { size: 10, weight: '700' } } }
+                    }
                 }
-            ]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { tooltip: tooltipConfig, legend: { position: 'bottom' } },
-            scales: {
-                x: { min: 0, max: 110, title: { display: true, text: 'Business Value (Impact)', font: { weight: 'bold' } } },
-                y: { min: 0, max: 110, title: { display: true, text: 'Feasibility (Ease)', font: { weight: 'bold' } } }
-            }
+            });
         }
-    });
+
+        // Prioritization Matrix
+        const prioChartEl = document.getElementById('prioritizationChart');
+        if (prioChartEl) {
+            const prioCtx = prioChartEl.getContext('2d');
+            new Chart(prioCtx, {
+                type: 'bubble',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Short Term',
+                            backgroundColor: 'rgba(0, 114, 206, 0.6)',
+                            borderColor: '#0072CE',
+                            data: [
+                                { x: 85, y: 90, r: 15, label: 'Risk Intelligence' },
+                                { x: 70, y: 85, r: 12, label: 'Fraud Triage' }
+                            ]
+                        },
+                        {
+                            label: 'Medium Term',
+                            backgroundColor: 'rgba(255, 184, 28, 0.6)',
+                            borderColor: '#FFB81C',
+                            data: [
+                                { x: 95, y: 60, r: 25, label: 'GenAI Service' },
+                                { x: 80, y: 70, r: 20, label: 'Credit Orch' }
+                            ]
+                        },
+                        {
+                            label: 'Long Term',
+                            backgroundColor: 'rgba(109, 32, 119, 0.6)',
+                            borderColor: '#6D2077',
+                            data: [
+                                { x: 98, y: 40, r: 30, label: 'Portfolio Opt' },
+                                { x: 92, y: 45, r: 18, label: 'Life Events' }
+                            ]
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { 
+                        tooltip: tooltipConfig.plugins.tooltip,
+                        legend: { position: 'bottom' } 
+                    },
+                    scales: {
+                        x: { min: 0, max: 110, title: { display: true, text: 'Business Value (Impact)', font: { weight: 'bold' } } },
+                        y: { min: 0, max: 110, title: { display: true, text: 'Feasibility (Ease)', font: { weight: 'bold' } } }
+                    }
+                }
+            });
+        }
+    };
 
     function toggleDetails(id) {
         const content = document.getElementById(id);
